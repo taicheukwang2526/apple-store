@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Apple Store{% endblock %}
+
+{% block content %}
+<!-- Hero 區域 -->
+<section class="hero py-5 mb-5 text-center" style="background: linear-gradient(135deg, #000 0%, #1d1d1f 100%); color: white;">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3"><i class="bi bi-apple"></i> Apple Store</h1>
+        <p class="lead mb-4">探索最新 Mac、iPad、iPhone、Watch 及更多產品</p>
+        <a href="{{ url_for('public.products') }}" class="btn btn-light btn-lg rounded-pill px-4">選購產品</a>
+    </div>
+</section>
+
+<div class="container">
+    <!-- 分類導航 -->
+    <section class="mb-5">
+        <h2 class="text-center mb-4">探索產品系列</h2>
+        <div class="row g-4">
+            {% for cat in categories %}
+            <div class="col-6 col-md-4 col-lg">
+                <a href="{{ url_for('public.category', category_id=cat.id) }}" class="text-decoration-none">
+                    <div class="card h-100 text-center p-3 border-0 shadow-sm">
+                        <div class="display-1 mb-2">{{ cat.icon }}</div>
+                        <h5 class="fw-bold text-dark">{{ cat.name }}</h5>
+                        <small class="text-muted">{{ cat.description }}</small>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 精選產品 -->
+    <section class="mb-5">
+        <h2 class="text-center mb-4">精選產品</h2>
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ product.image_url }}" class="card-img-top p-3" alt="{{ product.name }}" style="height: 200px; object-fit: contain;">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">{{ product.name }}</h5>
+                        <p class="card-text text-muted">{{ product.subtitle }}</p>
+                        <p class="fw-bold text-dark">{{ product.price }}</p>
+                        <a href="{{ url_for('public.product', product_id=product.id) }}" class="btn btn-outline-primary rounded-pill w-100">了解更多</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 最新支援文章（可選） -->
+    {% if latest_articles %}
+    <section class="mb-5">
+        <h2 class="text-center mb-4">最新支援資訊</h2>
+        <div class="row g-4">
+            {% for article in latest_articles %}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">{{ article.title }}</h5>
+                        <p class="card-text text-muted">{{ article.summary or article.content[:80] }}...</p>
+                        <a href="{{ url_for('public.article', article_id=article.id) }}" class="btn btn-link px-0">閱讀更多 →</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}
